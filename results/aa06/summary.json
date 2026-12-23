@@ -1,0 +1,17 @@
+{
+  "id": "aa06",
+  "pr": "-",
+  "base": "9bbfc90acb78e19ce4052b80c32be4767898d59d",
+  "merged": "9bbfc90acb78e19ce4052b80c32be4767898d59d",
+  "b": "02000ef1435f0e180080e9da8a168223a07bbc9d",
+  "p": "02000ef1435f0e180080e9da8a168223a07bbc9d",
+  "outcome": "pass",
+  "exitCode": "0",
+  "mode": "full",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "run": "51353927387",
+  "attempt": "1",
+  "finished": "2026-12-23T14:48:15Z",
+  "image": "20261214.36.1",
+  "minutes": 14.1
+}
