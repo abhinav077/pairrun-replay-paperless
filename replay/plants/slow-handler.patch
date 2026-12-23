@@ -1,0 +1,12 @@
+diff --git a/src/documents/views.py b/src/documents/views.py
+index 929e56364..a9f2bc7bc 100644
+--- a/src/documents/views.py
++++ b/src/documents/views.py
+@@ -4307,6 +4307,7 @@ class UiSettingsView(GenericAPIView[Any]):
+     serializer_class = UiSettingsViewSerializer
+ 
+     def get(self, request, format=None):
++        __import__("time").sleep(0.415)
+         serializer = self.get_serializer(data=request.data)
+         serializer.is_valid(raise_exception=True)
+ 
