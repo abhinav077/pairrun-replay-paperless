@@ -1,0 +1,17 @@
+{
+  "id": "plant-slow",
+  "pr": "-",
+  "base": "9bbfc90acb78e19ce4052b80c32be4767898d59d",
+  "merged": "9bbfc90acb78e19ce4052b80c32be4767898d59d",
+  "b": "02000ef1435f0e180080e9da8a168223a07bbc9d",
+  "p": "d960ba43a574ddade3f34ede3607759fbbb42a39",
+  "outcome": "regression",
+  "exitCode": "1",
+  "mode": "full",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "run": "51401024360",
+  "attempt": "1",
+  "finished": "2026-12-23T18:37:09Z",
+  "image": "20261214.36.1",
+  "minutes": 18.3
+}
