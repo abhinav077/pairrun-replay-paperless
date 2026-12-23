@@ -6,7 +6,7 @@ app:
   # The steps of the app's Dockerfile, without its document tools (OCR): the pages don't use them.
   build: >-
     pipx run uv sync --frozen --no-dev --extra webserver
-    && pipx run uv pip install opentelemetry-sdk==1.46.2 opentelemetry-exporter-otlp-proto-http==1.46.2 opentelemetry-instrumentation-django==0.67b2 opentelemetry-instrumentation-asgi==0.67b2 opentelemetry-instrumentation-sqlite3==0.67b2
+    && pipx run uv pip install --prerelease=allow opentelemetry-sdk==1.46.2 opentelemetry-exporter-otlp-proto-http==1.46.2 opentelemetry-instrumentation-django==0.67b2 opentelemetry-instrumentation-asgi==0.67b2 opentelemetry-instrumentation-sqlite3==0.67b2
     && (cd src-ui && npx --yes pnpm@11.15.1 install --frozen-lockfile && npx --yes pnpm@11.15.1 exec ng build --configuration production)
     && mkdir -p data/index media consume
     && cd src && export DJANGO_SETTINGS_MODULE=paperless.settings_pairrun
