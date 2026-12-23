@@ -1,0 +1,12 @@
+diff --git a/src/documents/views.py b/src/documents/views.py
+index 929e56364..d55aa2450 100644
+--- a/src/documents/views.py
++++ b/src/documents/views.py
+@@ -1192,7 +1192,6 @@ class DocumentViewSet(
+         # it can apply LIMIT, which is disastrous at scale.
+         prefetches = [
+             version_metadata_prefetch(),
+-            "tags",
+             Prefetch(
+                 "custom_fields",
+                 queryset=CustomFieldInstance.objects.select_related("field"),
