@@ -1,0 +1,28 @@
+# By hand: `pairrun init --yes` (1.4.0) at the top of the repository couldn't work out how to start
+# the app. From src/ it wrote Django's development server and no build.
+version: 1
+
+app:
+  # The steps of the app's Dockerfile, without its document tools (OCR): the pages don't use them.
+  build: >-
+    pipx run uv sync --frozen --no-dev --extra webserver
+    && pipx run uv pip install opentelemetry-sdk==1.46.2 opentelemetry-exporter-otlp-proto-http==1.46.2 opentelemetry-instrumentation-django==0.67b2 opentelemetry-instrumentation-asgi==0.67b2 opentelemetry-instrumentation-sqlite3==0.67b2
+    && (cd src-ui && npx --yes pnpm@11.15.1 install --frozen-lockfile && npx --yes pnpm@11.15.1 exec ng build --configuration production)
+    && mkdir -p data/index media consume
+    && cd src && export DJANGO_SETTINGS_MODULE=paperless.settings_pairrun
+    && ../.venv/bin/python manage.py collectstatic --clear --no-input
+    && ../.venv/bin/python manage.py migrate --noinput
+  # The app's own server, as its image starts it.
+  start: cd src && DJANGO_SETTINGS_MODULE=paperless.settings_pairrun ../.venv/bin/python -m granian --interface asginl --ws --loop uvloop --host 127.0.0.1 --port $PORT paperless.asgi_pairrun:application
+  ready: /accounts/login/
+  seed: cd src && DJANGO_SETTINGS_MODULE=paperless.settings_pairrun ../.venv/bin/python ../perf/pairrun_seed.py
+
+auth:
+  setup: perf/login.setup.ts
+
+flows:
+  - perf/dashboard.spec.ts
+  - perf/documents.spec.ts
+  - perf/document.spec.ts
+
+blocking: on
